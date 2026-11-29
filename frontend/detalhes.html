@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalhes do produto</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="detalhes.js" defer></script>
+</head>
+<body>
+    <main>
+        <a class="voltar" href="index.html">← Voltar ao catálogo</a>
+
+        <p id="status" role="status">Carregando produto…</p>
+
+        <article id="detalhes" hidden>
+            <h1 id="nome"></h1>
+            <div id="galeria" class="galeria"></div>
+
+            <p id="descricao"></p>
+            <p><strong id="preco" class="preco-detalhe"></strong></p>
+
+            <form id="form-carrinho">
+                <label for="quantidade">Quantidade</label>
+                <div class="acoes-compra">
+                    <input id="quantidade" type="number"
+                           min="1" step="1" value="1" required>
+                    <button type="submit">Adicionar ao carrinho</button>
+                </div>
+            </form>
+
+            <p id="aviso-carrinho" role="status"></p>
+            <a class="link-detalhes" href="carrinho.html">Ver carrinho</a>
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu carrinho</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="carrinho.js" defer></script>
+</head>
+<body>
+    <main>
+        <section id="finalizacao" hidden>
+            <h2>Finalizar compra</h2>
+
+            <form id="form-pedido">
+                <fieldset>
+                    <legend>Dados do cliente</legend>
+
+                    <p>
+                        <label for="nome_cliente">Nome completo</label>
+                        <input id="nome_cliente" name="nome_cliente"
+                            autocomplete="name" maxlength="150" required>
+                    </p>
+
+                    <p>
+                        <label for="cpf">CPF</label>
+                        <input id="cpf" name="cpf" type="text" inputmode="numeric"
+                            placeholder="000.000.000-00" maxlength="14" required>
+                    </p>
+
+                    <p>
+                        <label for="email">E-mail</label>
+                        <input id="email" name="email" type="email"
+                            autocomplete="email" maxlength="254" required>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Endereço de entrega</legend>
+
+                    <p>
+                        <label for="cep">CEP</label>
+                        <input id="cep" name="cep" inputmode="numeric"
+                            autocomplete="postal-code" placeholder="89580-000"
+                            maxlength="9" required>
+                    </p>
+
+                    <p>
+                        <label for="logradouro">Rua ou avenida</label>
+                        <input id="logradouro" name="logradouro" maxlength="150" required>
+                    </p>
+
+                    <p>
+                        <label for="numero">Número</label>
+                        <input id="numero" name="numero" maxlength="15" required>
+                    </p>
+
+                    <p>
+                        <label for="complemento">Complemento (opcional)</label>
+                        <input id="complemento" name="complemento" maxlength="100">
+                    </p>
+
+                    <p>
+                        <label for="bairro">Bairro</label>
+                        <input id="bairro" name="bairro" maxlength="100" required>
+                    </p>
+
+                    <p>
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" name="cidade" maxlength="100" required>
+                    </p>
+
+                    <p>
+                        <label for="uf">Estado (UF)</label>
+                        <input id="uf" name="uf" placeholder="SC" maxlength="2"
+                            pattern="[A-Za-z]{2}" required>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Pagamento</legend>
+
+                    <p>
+                        <label for="forma_pagamento">Forma de pagamento</label>
+                        <select id="forma_pagamento" name="forma_pagamento" required>
+                            <option value="">Selecione</option>
+                            <option value="pix">Pix</option>
+                            <option value="cartao">Cartão</option>
+                            <option value="dinheiro">Dinheiro</option>
+                        </select>
+                    </p>
+                    <p>Frete gratuito.</p>
+                </fieldset>
+
+                <button id="confirmar-pedido" type="submit">Confirmar pedido</button>
+            </form>
+        </section>
+
+        <p id="resultado-pedido" role="status" aria-live="polite"></p>
+        <script src="finalizacao.js" defer></script>
+        <a class="voltar" href="index.html">← Continuar comprando</a>
+        <h1>Meu carrinho</h1>
+
+        <p id="mensagem" role="status">Carregando carrinho…</p>
+        <section id="itens" aria-label="Itens do carrinho"></section>
+
+        <p id="resumo" hidden>
+            <strong>Total do carrinho: <span id="total"></span></strong>
+        </p>
+    </main>
+</body>
+</html>

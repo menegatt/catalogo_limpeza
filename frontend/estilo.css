@@ -1,0 +1,143 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f4f8f6;
+    color: #173a30;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.campo-busca {
+    display: flex;
+    gap: 8px;
+    max-width: 520px;
+}
+
+input, button {
+    padding: 12px;
+    font: inherit;
+    border-radius: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #9cafaa;
+}
+
+button {
+    border: 0;
+    background: #146447;
+    color: white;
+    cursor: pointer;
+}
+
+#produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: 18px;
+}
+
+.produto {
+    padding: 18px;
+    background: white;
+    border: 1px solid #d8e4de;
+    border-radius: 12px;
+}
+
+.produto img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.produto h2 { font-size: 1.15rem; }
+.produto strong { color: #146447; }
+
+.link-detalhes {
+    display: block;
+    width: fit-content;
+    margin-top: 14px;
+}
+
+.link-detalhes, .voltar {
+    color: #146447;
+    font-weight: 600;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 12px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 210px;
+    padding: 12px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid #d8e4de;
+    border-radius: 12px;
+}
+
+.preco-detalhe {
+    color: #146447;
+    font-size: 1.5rem;
+}
+
+.acoes-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acoes-compra input {
+    flex: none;
+    width: 85px;
+}
+
+#itens {
+    display: grid;
+    gap: 12px;
+}
+
+.item-carrinho h2 {
+    margin-top: 0;
+}
+
+.item-carrinho .acoes-compra {
+    align-items: center;
+}
+
+.item-carrinho button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#resumo {
+    margin-top: 24px;
+    font-size: 1.3rem;
+}

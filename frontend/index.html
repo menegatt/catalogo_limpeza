@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de produtos de limpeza</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="catalogo.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Produtos de limpeza</h1>
+
+        <form id="pesquisa" role="search">
+            <label for="busca">Buscar no catálogo</label>
+            <div class="campo-busca">
+                <input id="busca" type="search" placeholder="Ex.: detergente">
+                <button type="submit">Buscar</button>
+            </div>
+        </form>
+
+        <p id="mensagem" role="status"></p>
+        <section id="produtos" aria-label="Produtos encontrados"></section>
+    </main>
+</body>
+</html>
