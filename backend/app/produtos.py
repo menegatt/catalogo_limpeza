@@ -51,7 +51,12 @@ def ler_imagem(arquivo: UploadFile) -> tuple[bytes, str]:
     return conteudo, extensao
 
 
-@router.post("", response_model=ProdutoResposta, status_code=201)
+# BACKOFFICE_ETAPA3
+from fastapi import Depends as _AdminDepends
+from .admin import verificar_admin as _verificar_admin
+from .admin_produtos import somente_ativos as _somente_ativos, produto_ativo as _produto_ativo
+
+@router.post('', response_model=ProdutoResposta, status_code=201, dependencies=[_AdminDepends(_verificar_admin)])
 def cadastrar_produto(
     nome: str = Form(..., min_length=1, max_length=150),
     descricao: str = Form(..., min_length=1, max_length=5000),
@@ -99,6 +104,7 @@ def cadastrar_produto(
 
 
 @router.get("", response_model=list[ProdutoResposta])
+@_somente_ativos
 def listar_produtos(busca: str = ""):
     consulta = select(Produto).order_by(Produto.nome, Produto.id)
     termo = busca.strip()
@@ -111,6 +117,7 @@ def listar_produtos(busca: str = ""):
 
 
 @router.get("/{produto_id}", response_model=ProdutoResposta)
+@_produto_ativo
 def detalhar_produto(produto_id: int):
     with Session(engine) as sessao:
         produto = sessao.get(Produto, produto_id)

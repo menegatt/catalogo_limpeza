@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login administrativo | Catálogo de Limpeza</title>
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body class="login-page">
+<main class="login-card">
+  <div class="brand">CATÁLOGO DE LIMPEZA</div>
+  <h1>Acesso administrativo</h1>
+  <p class="muted">Entre com suas credenciais para acessar o backoffice.</p>
+  <form id="login-form">
+    <label for="usuario">Usuário</label>
+    <input id="usuario" name="usuario" autocomplete="username" required>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+    <button type="submit" id="entrar">Entrar</button>
+    <p id="mensagem" role="status" aria-live="polite"></p>
+  </form>
+  <a href="../index.html">Voltar ao catálogo</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿
+# Arquivos privados
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Backups
+*.bak
+*.zip
+
+# Instaladores intermediarios
+/etapa3/
+/etapa4/
+/etapa5/
+
+# IDE
+.vscode/
+

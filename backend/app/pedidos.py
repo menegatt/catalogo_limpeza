@@ -4,7 +4,7 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.database import engine
@@ -75,7 +75,12 @@ def criar_pedido(dados: PedidoEntrada):
     ids = {item.produto_id for item in dados.itens}
 
     with Session(engine) as sessao, sessao.begin():
-        consulta = select(Produto).where(Produto.id.in_(ids))
+        consulta = (
+            select(Produto)
+            .where(Produto.id.in_(ids))
+            .where(text("produtos.ativo = 1"))
+            .with_for_update()
+        )
         produtos = {p.id: p for p in sessao.scalars(consulta)}
 
         itens_pedido = []

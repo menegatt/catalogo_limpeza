@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backoffice | Catálogo de Limpeza</title>
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body class="dashboard-page">
+<p id="estado-acesso" role="status" class="access-state">Verificando acesso...</p>
+<div id="painel" class="layout" hidden>
+  <aside class="sidebar">
+    <div class="brand">CATÁLOGO DE LIMPEZA</div>
+    <p class="side-subtitle">Backoffice</p>
+    <nav aria-label="Menu administrativo">
+      <a class="active" href="index.html" aria-current="page">Visão geral</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="metricas.html">Métricas</a>
+    </nav>
+    <button id="sair" class="logout">Sair</button>
+  </aside>
+  <main class="content">
+    <header class="topbar"><div><p class="eyebrow">ÁREA ADMINISTRATIVA</p><h1>Visão geral</h1></div><span class="user" id="admin-nome"></span></header>
+    <section class="welcome"><h2>Bem-vindo ao backoffice</h2><p>Seu acesso administrativo foi validado pela API.</p></section>
+    <section class="next"><h2>Indicadores de vendas</h2><p>Consulte dados reais de pedidos, itens vendidos, faturamento e ticket médio.</p><p><a href="metricas.html">Abrir dashboard de métricas</a></p></section>
+    <section class="next"><h2>Módulos do sistema</h2><p>Acesse os módulos de produtos, pedidos e métricas pelo menu administrativo.</p></section>
+  </main>
+</div>
+</body>
+</html>
